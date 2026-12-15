@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Study Hubs</title>
-<meta name="claude:search" content="A personal study hub with three tabs: Trading, Ethical Hacking and Quant Research. Each tab is a beginner learning plan with phases, direct links to free courses and labs, checkboxes and a progress bar. Progress syncs across devices. Looks like a clean mobile-friendly checklist app.">
+<meta name="description" content="A mobile-friendly personal study planner with six learning tracks: Trading, Ethical Hacking, Quant Research, Python, C++, and Rhino with Grasshopper.">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--text:#161a22;--muted:#5b6475;--line:#e1e4ea;--accent:#0a7d5a;--on:#fff;--warn:#fff4d6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -38,6 +38,13 @@ h1{font-size:1.5rem;margin:8px 0 10px}
 .row.done .t{opacity:.5;text-decoration:line-through}
 .done-when{margin-top:8px;padding:8px 10px;border-radius:10px;border:1px dashed var(--accent);font-size:.88rem}
 .note{font-size:.85rem;color:var(--muted);margin:16px 0}
+.refnav{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin:8px 0}
+.refbtn{flex:none;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);padding:8px 12px;font:600 .84rem inherit;cursor:pointer}
+.refbtn.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.refcontent{margin-bottom:16px}
+.refcontent .card{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.refcontent .card:last-child{margin-bottom:0}
+.refcontent h2{font-size:1rem;margin:0 0 8px}
 .sync{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
 .sync p{margin:4px 0 10px;font-size:.88rem;color:var(--muted)}
 .sync button{background:var(--accent);color:var(--on);border:0;border-radius:99px;padding:8px 14px;font-weight:600;font-size:.88rem;margin-right:8px}
@@ -55,6 +62,7 @@ h1{font-size:1.5rem;margin:8px 0 10px}
 <div class="bar"><i id="bar"></i></div>
 <div class="pct" id="pct"></div>
 <div class="pct" id="st">Not connected. Progress is saved on this device only.</div>
+<div id="pages"></div>
 <div id="app"></div>
 <p class="note" id="note"></p>
 <div class="sync" id="phbox"><b>Sync across devices</b>
@@ -69,7 +77,7 @@ h1{font-size:1.5rem;margin:8px 0 10px}
 </main>
 <script>
 const LS="hubs-v1";
-let D=[],IDS=[],S={},cur="",push=null,pull=null;
+let D=[],IDS=[],S={},cur="",pageCur=0,push=null,pull=null;
 const $=id=>document.getElementById(id);
 const blank=()=>{const o={};IDS.forEach(i=>{o[i]={}});return o};
 function setSt(t){$("st").textContent=t;$("msg2").textContent=t}
@@ -90,6 +98,11 @@ $("tabs").innerHTML=D.map(x=>{const c=counts(x);return `<button class="tab${x.id
 $("sub").textContent=d.sub||"";
 $("rules").innerHTML=d.rules?`<div class="rules">${d.rules}</div>`:"";
 $("note").textContent=d.note||"";
+const pages=d.P||[];
+if(pages.length){
+  pageCur=Math.min(pageCur,pages.length-1);
+  $("pages").innerHTML='<div class="refnav" aria-label="Rhino reference pages">'+pages.map((p,i)=>'<button type="button" class="refbtn'+(i===pageCur?' on':'')+'" data-page="'+i+'">'+p[0]+'</button>').join('')+'</div><section class="card refcontent">'+pages[pageCur][1]+'</section>';
+}else{$("pages").innerHTML="";}
 const c=counts(d),p=c[1]?Math.round(c[0]/c[1]*100):0;
 $("bar").style.width=p+"%";
 $("pct").textContent=p+"% complete ("+c[0]+" of "+c[1]+")";
@@ -105,7 +118,8 @@ if(w.done)h+=`<div class="done-when"><b>Done when:</b> ${w.done}</div>`;
 h+="</section>"});
 $("app").innerHTML=h;
 }
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.id;location.hash=cur;render();window.scrollTo(0,0)}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.id;pageCur=0;location.hash=cur;render();window.scrollTo(0,0)}});
+$("pages").addEventListener("click",e=>{const b=e.target.closest(".refbtn");if(b){pageCur=Number(b.dataset.page)||0;render();$("pages").scrollIntoView({block:"start",behavior:"smooth"})}});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(IDS.includes(h)&&h!==cur){cur=h;render()}});
 matchMedia("(prefers-color-scheme:dark)").addEventListener&&matchMedia("(prefers-color-scheme:dark)").addEventListener("change",render);
 $("app").addEventListener("change",e=>{if(e.target.dataset.k){S[cur]=S[cur]||{};S[cur][e.target.dataset.k]=e.target.checked;save();render()}});
