@@ -1,0 +1,183 @@
+{
+  "id": "rhino",
+  "name": "Rhino",
+  "c": [
+    "#0369a1",
+    "#5cc4f5"
+  ],
+  "sub": "12 weeks, about 5 hours a week. Start with the “Start here” page.",
+  "rules": "<b>Rule:</b> after every tutorial, rebuild it without watching, on your own design.",
+  "note": "Optional videos: search YouTube for How to Rhino (architecture) and Gediminas Kirdeikis (Grasshopper). Menus can differ slightly between Rhino 8 and 9.",
+  "W": [
+    {
+      "t": "Week 1 · Set up and move around",
+      "g": "Install Rhino and stop feeling lost.",
+      "learn": [
+        "Read the Start here page first",
+        "The 4 views: Top, Front, Right, Perspective",
+        "Command line: type a command, press Enter, read what it asks"
+      ],
+      "i": [
+        [
+          "Rhino welcome resources",
+          "Official starter videos and guides",
+          "https://www.rhino3d.com/kb/welcome-to-rhino/"
+        ],
+        [
+          "Training and user guides",
+          "Level 1 guide with practice models",
+          "https://www.rhino3d.com/kb/rhino-trainingguides-en/"
+        ],
+        [
+          "Draw a 3 m × 4 m room outline",
+          "Rectangle, then Offset 0.23",
+          "#"
+        ]
+      ],
+      "done": "You can orbit, pan, zoom and draw to exact sizes without help."
+    },
+    {
+      "t": "Weeks 2–3 · Modelling a building",
+      "g": "Lines to walls, slabs and openings.",
+      "learn": [
+        "Osnaps, Ortho and typed dimensions",
+        "Closed curve → ExtrudeCrv → solid",
+        "Layers: walls, slabs, windows, furniture"
+      ],
+      "i": [
+        [
+          "Beginner tutorials",
+          "McNeel tutorials by level",
+          "https://www.rhino3d.com/levels/basic"
+        ],
+        [
+          "Rhino in Architecture course",
+          "Official PDF by Rajaa Issa",
+          "https://wiki.mcneel.com/_media/training/rhino_for_arch/rhinoceros_in_architecture_course.pdf"
+        ],
+        [
+          "Remodel one hand-drafted project",
+          "Start with a single floor",
+          "#"
+        ]
+      ],
+      "done": "One closed, layered model of your own building."
+    },
+    {
+      "t": "Weeks 4–5 · Drawings and submission",
+      "g": "Get studio sheets out of the model.",
+      "learn": [
+        "Follow the Drawings page",
+        "Make2D, lineweights, layouts, PDF"
+      ],
+      "i": [
+        [
+          "Plan, section, elevation",
+          "From your Week 3 model",
+          "#"
+        ],
+        [
+          "One A2 sheet at 1:100",
+          "Export to PDF and print-check it",
+          "#"
+        ]
+      ],
+      "done": "A printed sheet where the scale measures correctly."
+    },
+    {
+      "t": "Weeks 6–7 · Grasshopper basics",
+      "g": "Think in inputs, steps and outputs.",
+      "learn": [
+        "Read the Grasshopper page",
+        "Sliders, panels, wires, preview, bake"
+      ],
+      "i": [
+        [
+          "Grasshopper Primer",
+          "Free book; do it in order",
+          "https://modelab.gitbooks.io/grasshopper-primer/"
+        ],
+        [
+          "Exercises G1–G3",
+          "See the Exercises page",
+          "#"
+        ]
+      ],
+      "done": "You can build a slider-controlled box and explain each wire."
+    },
+    {
+      "t": "Week 8 · Lists and data trees",
+      "g": "The part most beginners skip.",
+      "learn": [
+        "List Item, Series, Range, Cross Reference",
+        "Graft, Flatten, Simplify; inspect with Panel"
+      ],
+      "i": [
+        [
+          "Primer: data chapters",
+          "Lists and trees",
+          "https://modelab.gitbooks.io/grasshopper-primer/"
+        ],
+        [
+          "Exercises G4–G5",
+          "Column grid and louvres",
+          "#"
+        ]
+      ],
+      "done": "You can predict what a Panel will show before connecting it."
+    },
+    {
+      "t": "Weeks 9–12 · Studio project",
+      "g": "Use it on a real design problem.",
+      "learn": [
+        "Pick one element: facade, roof or stair",
+        "Make 3 variations and compare",
+        "Add Ladybug only if sun or climate matters"
+      ],
+      "i": [
+        [
+          "Exercise G6: attractor facade",
+          "See the Exercises page",
+          "#"
+        ],
+        [
+          "food4Rhino",
+          "Plugin library (search Ladybug Tools)",
+          "https://www.food4rhino.com/"
+        ],
+        [
+          "Portfolio page",
+          "Problem, definition screenshot, 3 options, final drawing",
+          "#"
+        ]
+      ],
+      "done": "A finished portfolio page from your own definition."
+    }
+  ],
+  "P": [
+    [
+      "Start here",
+      "<section class=\"card\"><h2>What these are</h2><div class=\"row\"><span class=\"t\">Rhino<small>3D modelling software: you draw and build geometry directly</small></span></div><div class=\"row\"><span class=\"t\">Grasshopper<small>Visual programming inside Rhino: connected blocks generate geometry, and change when inputs change</small></span></div><div class=\"row\"><span class=\"t\">Do you need AutoCAD first?<small>No. You’ll want basic AutoCAD later for exchanging files</small></span></div></section><section class=\"card\"><h2>Install</h2><ol class=\"learn\"><li>Check your laptop: a recent Windows or Mac; 16 GB RAM and a dedicated graphics card help with larger models</li><li>Get the 90-day evaluation from rhino3d.com</li><li>Buy the student licence before it ends if you like it (US$195 before tax, checked Dec 2026)</li><li>Buy a 3-button mouse with a scroll wheel</li></ol></section><section class=\"card\"><h2>First 20 minutes</h2><ol class=\"learn\"><li>Open the <b>Large Objects – Millimeters</b> template</li><li>Perspective view: right-drag to orbit, Shift + right-drag to pan, scroll to zoom</li><li>Turn on Osnap: End, Mid, Int, Perp</li><li>Type <b>Rectangle</b>, click 0, type 4000,3000</li><li>Type <b>ExtrudeCrv</b>, set Solid=Yes, type 3000</li><li>Save with a date in the name</li></ol></section>"
+    ],
+    [
+      "Commands",
+      "<section class=\"card\"><h2>Draw</h2><div class=\"row\"><span class=\"t\">Line, Polyline<small>Walls and outlines</small></span></div><div class=\"row\"><span class=\"t\">Rectangle, Circle, Arc<small>Basic shapes</small></span></div><div class=\"row\"><span class=\"t\">Curve<small>Free-form curve through control points</small></span></div></section><section class=\"card\"><h2>Edit</h2><div class=\"row\"><span class=\"t\">Move, Copy, Rotate, Scale, Mirror<small>Pick object, base point, target</small></span></div><div class=\"row\"><span class=\"t\">Trim, Split, Join, Explode<small>Clean up linework</small></span></div><div class=\"row\"><span class=\"t\">Offset<small>Wall thickness</small></span></div><div class=\"row\"><span class=\"t\">Fillet<small>Rounded or sharp corners</small></span></div><div class=\"row\"><span class=\"t\">Array<small>Repeated columns and fins</small></span></div></section><section class=\"card\"><h2>Make 3D</h2><div class=\"row\"><span class=\"t\">ExtrudeCrv<small>Curve to wall or solid</small></span></div><div class=\"row\"><span class=\"t\">PlanarSrf<small>Floor from a closed planar curve</small></span></div><div class=\"row\"><span class=\"t\">Loft<small>Surface through several curves</small></span></div><div class=\"row\"><span class=\"t\">Sweep1, Sweep2<small>Profile along rails: railings, roofs</small></span></div><div class=\"row\"><span class=\"t\">Revolve<small>Domes, columns</small></span></div><div class=\"row\"><span class=\"t\">BooleanUnion / Difference<small>Join solids or cut openings</small></span></div></section><section class=\"card\"><h2>Check</h2><div class=\"row\"><span class=\"t\">Distance<small>Measure</small></span></div><div class=\"row\"><span class=\"t\">What<small>Object details</small></span></div><div class=\"row\"><span class=\"t\">SelDup<small>Find duplicates</small></span></div><div class=\"row\"><span class=\"t\">ShowEdges<small>Find open edges</small></span></div></section>"
+    ],
+    [
+      "Drawings",
+      "<section class=\"card\"><h2>Plan and section</h2><ol class=\"learn\"><li>Put a <b>ClippingPlane</b> at 1200 mm above floor to preview the plan</li><li>Use <b>Section</b> to cut curves where you need a section</li><li>Select the model, run <b>Make2D</b> from Top, Front or Right</li><li>Put cut lines, visible lines and hidden lines on separate layers</li></ol></section><section class=\"card\"><h2>Lineweights (starting point)</h2><div class=\"row\"><span class=\"t\">Cut<small>0.50 mm</small></span></div><div class=\"row\"><span class=\"t\">Visible edges<small>0.25 mm</small></span></div><div class=\"row\"><span class=\"t\">Furniture, hatch, dimensions<small>0.13 mm</small></span></div></section><section class=\"card\"><h2>Sheet</h2><ol class=\"learn\"><li>Run <b>Layout</b>, choose A2</li><li>Add a <b>Detail</b> view and set its scale to 1:100, then lock it</li><li>Add text, dimensions, north arrow and title block</li><li><b>Print</b> to PDF with display colour set to black</li></ol></section>"
+    ],
+    [
+      "Grasshopper",
+      "<section class=\"card\"><h2>How it works</h2><ol class=\"learn\"><li>Type <b>Grasshopper</b> in Rhino</li><li>Double-click the canvas and type a component name</li><li>Data flows left to right: drag from an output to an input</li><li>Orange means a warning, red means an error: hover to read it</li><li>Geometry is only a preview until you right-click → <b>Bake</b></li><li>Save the .gh file as well as the .3dm</li></ol></section><section class=\"card\"><h2>Components to learn first</h2><div class=\"row\"><span class=\"t\">Number Slider, Panel<small>Input and inspect values</small></span></div><div class=\"row\"><span class=\"t\">Construct Point, Line, PolyLine<small>Geometry from numbers</small></span></div><div class=\"row\"><span class=\"t\">Series, Range<small>Lists of numbers</small></span></div><div class=\"row\"><span class=\"t\">Unit X / Y / Z, Move<small>Direction and movement</small></span></div><div class=\"row\"><span class=\"t\">Divide Curve<small>Points along a curve</small></span></div><div class=\"row\"><span class=\"t\">Extrude, Loft, Boundary Surfaces<small>Surfaces</small></span></div><div class=\"row\"><span class=\"t\">Distance, Remap Numbers<small>Make one thing control another</small></span></div></section><section class=\"card\"><h2>Versions</h2><div class=\"row\"><span class=\"t\">Use Grasshopper 1<small>Most tutorials, including this plan, use it. Try Grasshopper 2 later</small></span></div></section>"
+    ],
+    [
+      "Exercises",
+      "<section class=\"card\"><h2>G1 · Box</h2><ol class=\"learn\"><li>Three sliders: width, depth, height</li><li>Plug into <b>Domain Box</b> or <b>Center Box</b></li><li>Change sliders, then Bake</li></ol></section><section class=\"card\"><h2>G2 · Floor stack</h2><ol class=\"learn\"><li>Draw a rectangle in Rhino; add it with a <b>Curve</b> parameter</li><li><b>Series</b>: step = 3000, count = slider</li><li>Feed into <b>Unit Z</b>, then <b>Move</b> the curve</li><li><b>Boundary Surfaces</b> and <b>Extrude</b> 150 for slabs</li></ol></section><section class=\"card\"><h2>G3 · Twisting tower</h2><ol class=\"learn\"><li>Start from G2</li><li><b>Series</b> for angles, step about 3 (degrees: right-click Angle input)</li><li><b>Rotate</b> each floor about the centre</li></ol></section><section class=\"card\"><h2>G4 · Column grid</h2><ol class=\"learn\"><li>Two <b>Series</b> for X and Y</li><li><b>Construct Point</b>; set lacing with <b>Cross Reference</b></li><li>Circle at each point, extrude</li></ol></section><section class=\"card\"><h2>G5 · Louvres</h2><ol class=\"learn\"><li><b>Divide Curve</b> along a facade line</li><li>Put a thin rectangle at each point</li><li>Rotate by a slider, extrude in Z</li></ol></section><section class=\"card\"><h2>G6 · Attractor facade</h2><ol class=\"learn\"><li>Grid of openings on a wall</li><li><b>Distance</b> from each centre to one point</li><li><b>Remap Numbers</b> to a size range</li><li>Scale each opening by that value; move the point and watch</li></ol></section>"
+    ],
+    [
+      "Stuck?",
+      "<section class=\"card\"><h2>Rhino</h2><div class=\"row\"><span class=\"t\">Extrusion is hollow or open<small>Curve isn’t closed or planar: Join, then check with What</small></span></div><div class=\"row\"><span class=\"t\">Snaps behave oddly<small>Check Osnap, Ortho and Planar at the bottom</small></span></div><div class=\"row\"><span class=\"t\">Lost the model<small>ZoomExtents (ZE) or ZoomSelected</small></span></div><div class=\"row\"><span class=\"t\">Boolean fails<small>Run ShowEdges; solids must be closed and overlapping</small></span></div></section><section class=\"card\"><h2>Grasshopper</h2><div class=\"row\"><span class=\"t\">Component is orange<small>An input is missing</small></span></div><div class=\"row\"><span class=\"t\">Too many or too few objects<small>Attach Panels; try Flatten or Graft on the input</small></span></div><div class=\"row\"><span class=\"t\">Nothing appears<small>Turn preview on, ZoomExtents in Rhino</small></span></div><div class=\"row\"><span class=\"t\">Very slow<small>Lower slider counts; disable heavy components</small></span></div></section><section class=\"card\"><h2>How to get help</h2><div class=\"row\"><span class=\"t\">Search<small>Component or command name + “Rhino”</small></span></div><div class=\"row\"><span class=\"t\">Ask on McNeel Discourse<small>discourse.mcneel.com: attach the file and a screenshot</small></span></div></section>"
+    ]
+  ]
+}
