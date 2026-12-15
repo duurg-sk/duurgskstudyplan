@@ -1,1 +1,8 @@
-["trading.json","hacking.json","quant.json","python.json","cpp.json"]
+[
+  "trading.json",
+  "hacking.json",
+  "quant.json",
+  "python.json",
+  "cpp.json",
+  "rhino.json"
+]
