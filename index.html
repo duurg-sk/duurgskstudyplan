@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Study Hubs</title>
+<meta name="claude:search" content="A personal study hub with three tabs: Trading, Ethical Hacking and Quant Research. Each tab is a beginner learning plan with phases, direct links to free courses and labs, checkboxes and a progress bar. Progress syncs across devices. Looks like a clean mobile-friendly checklist app.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#161a22;--muted:#5b6475;--line:#e1e4ea;--accent:#0a7d5a;--on:#fff;--warn:#fff4d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181d27;--text:#eceff4;--muted:#9aa3b5;--line:#2a3140;--warn:#2d2a1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181d27;--text:#eceff4;--muted:#9aa3b5;--line:#2a3140;--warn:#2d2a1b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}
+.tab{flex:1 0 auto;min-width:88px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .9rem/1.2 inherit;cursor:pointer}
+.tab small{display:block;font-weight:500;font-size:.75rem;opacity:.75}
+.tab.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 12px}
+.rules{background:var(--warn);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.9rem;margin-bottom:14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.pct{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-size:1.05rem;margin:0}
+.wk{color:var(--accent);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.goal{color:var(--muted);font-size:.9rem;margin:4px 0 8px}
+.learn{font-size:.9rem;margin:0 0 10px;padding-left:18px}
+.learn li{margin:2px 0}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.row .t{flex:1;color:var(--text);text-decoration:none;font-weight:500}
+.row small{display:block;color:var(--muted);font-weight:400}
+.go{flex:none;color:var(--accent);padding:6px 12px;border-radius:99px;font-size:.85rem;font-weight:600;text-decoration:none;border:1px solid var(--accent)}
+.row.done .t{opacity:.5;text-decoration:line-through}
+.done-when{margin-top:8px;padding:8px 10px;border-radius:10px;border:1px dashed var(--accent);font-size:.88rem}
+.note{font-size:.85rem;color:var(--muted);margin:16px 0}
+.sync{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.sync p{margin:4px 0 10px;font-size:.88rem;color:var(--muted)}
+.sync button{background:var(--accent);color:var(--on);border:0;border-radius:99px;padding:8px 14px;font-weight:600;font-size:.88rem;margin-right:8px}
+.sync input,.sync textarea{width:100%;padding:10px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem}
+.sync textarea{font:12px/1.3 ui-monospace,Menlo,monospace;margin:10px 0 0;padding:8px}
+.msg{font-size:.85rem;margin-top:8px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>My Study Hubs</h1>
+<div class="tabs" id="tabs"></div>
+<p class="sub" id="sub"></p>
+<div id="rules"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="pct" id="pct"></div>
+<div class="pct" id="st">Not connected. Progress is saved on this device only.</div>
+<div id="app"></div>
+<p class="note" id="note"></p>
+<div class="sync" id="phbox"><b>Sync across devices</b>
+<p>Use the same private sync phrase on every device, at least 8 characters. Pick something nobody could guess. One phrase syncs every tab.</p>
+<input id="phrase" type="password" placeholder="Your sync phrase" autocomplete="off"><button id="conn" type="button">Connect</button>
+<div class="msg" id="msg2"></div></div>
+<div class="sync"><b>Backup code</b>
+<p>Manual option if sync is not working: tap Get my code, paste it on the other device and tap Load code.</p>
+<button id="exp" type="button">Get my code</button><button id="imp" type="button">Load code</button>
+<textarea id="code" rows="3" aria-label="Progress code" placeholder="Your code appears here, or paste a code to load it"></textarea>
+<div class="msg" id="msg"></div></div>
+</main>
+<script>
+const LS="hubs-v1";
+let D=[],IDS=[],S={},cur="",push=null,pull=null;
+const $=id=>document.getElementById(id);
+const blank=()=>{const o={};IDS.forEach(i=>{o[i]={}});return o};
+function setSt(t){$("st").textContent=t;$("msg2").textContent=t}
+function store(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function save(){store();if(push){push().then(()=>setSt("Synced")).catch(()=>setSt("Sync failed. Will retry on your next tick."))}}
+function apply(r){
+if(r&&typeof r==="object"&&Object.keys(r).some(k=>r[k]&&typeof r[k]==="object")){S=Object.assign(blank(),r);store();render();return true}
+return false}
+function counts(d){let t=0,n=0;d.W.forEach((w,a)=>w.i.forEach((x,b)=>{t++;if(S[d.id]&&S[d.id][a+"-"+b])n++}));return[n,t]}
+function render(){
+const d=D.find(x=>x.id===cur);if(!d)return;
+const dk=matchMedia("(prefers-color-scheme:dark)").matches;
+const rs=document.documentElement.style;
+const c0=d.c||["#0a7d5a","#3ddc9b"];
+rs.setProperty("--accent",dk?c0[1]:c0[0]);
+rs.setProperty("--on",dk?"#0f1218":"#fff");
+$("tabs").innerHTML=D.map(x=>{const c=counts(x);return `<button class="tab${x.id===cur?" on":""}" data-id="${x.id}">${x.name}<small>${c[1]?Math.round(c[0]/c[1]*100):0}%</small></button>`}).join("");
+$("sub").textContent=d.sub||"";
+$("rules").innerHTML=d.rules?`<div class="rules">${d.rules}</div>`:"";
+$("note").textContent=d.note||"";
+const c=counts(d),p=c[1]?Math.round(c[0]/c[1]*100):0;
+$("bar").style.width=p+"%";
+$("pct").textContent=p+"% complete ("+c[0]+" of "+c[1]+")";
+let h="";
+d.W.forEach((w,a)=>{
+h+=`<section class="card"><div class="wk">Phase ${a+1}</div><h2>${w.t}</h2><p class="goal">${w.g||""}</p>`;
+if(w.learn)h+=`<ul class="learn">${w.learn.map(x=>"<li>"+x+"</li>").join("")}</ul>`;
+w.i.forEach((x,b)=>{
+const k=a+"-"+b,dn=!!(S[d.id]&&S[d.id][k]),l=x[2]&&x[2]!=="#";
+h+=`<div class="row${dn?" done":""}"><input type="checkbox" data-k="${k}"${dn?" checked":""} aria-label="done">`+
+(l?`<a class="t" href="${x[2]}" target="_blank" rel="noopener">${x[0]}<small>${x[1]||""}</small></a><a class="go" href="${x[2]}" target="_blank" rel="noopener">Open</a>`:`<span class="t">${x[0]}<small>${x[1]||""}</small></span>`)+`</div>`});
+if(w.done)h+=`<div class="done-when"><b>Done when:</b> ${w.done}</div>`;
+h+="</section>"});
+$("app").innerHTML=h;
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.id;location.hash=cur;render();window.scrollTo(0,0)}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(IDS.includes(h)&&h!==cur){cur=h;render()}});
+matchMedia("(prefers-color-scheme:dark)").addEventListener&&matchMedia("(prefers-color-scheme:dark)").addEventListener("change",render);
+$("app").addEventListener("change",e=>{if(e.target.dataset.k){S[cur]=S[cur]||{};S[cur][e.target.dataset.k]=e.target.checked;save();render()}});
+const msg=t=>{$("msg").textContent=t};
+$("exp").onclick=()=>{const c=btoa(JSON.stringify(S)),box=$("code");box.value=c;box.select();
+try{navigator.clipboard.writeText(c).then(()=>msg("Code copied. Paste it on your other device."),()=>msg("Copy the code from the box and paste it on your other device."))}catch(e){msg("Copy the code from the box and paste it on your other device.")}};
+$("imp").onclick=()=>{try{const o=JSON.parse(atob($("code").value.trim()));if(!apply(o))throw 0;save();msg("Progress loaded.")}catch(e){msg("That code did not work. Check you copied all of it.")}};
+async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t+"|hubs"));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function connect(p){
+try{
+const u="/.netlify/functions/progress?k="+await hash(p);
+const get=async()=>{const g=await fetch(u);if(!g.ok)throw 0;return g.json()};
+const put=async()=>{const x=await fetch(u,{method:"PUT",body:JSON.stringify(S)});if(!x.ok)throw 0};
+const r=await get();
+if(!apply(r))await put();
+pull=get;push=put;
+try{localStorage.setItem(LS+"_p",p)}catch(e){}
+setSt("Synced");
+}catch(e){push=null;pull=null;setSt("Sync failed. Check the phrase, or use the backup code below.")}}
+$("conn").onclick=()=>{const p=$("phrase").value.trim();if(p.length<8){setSt("Use a phrase of at least 8 characters");return}connect(p)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pull){pull().then(apply).catch(()=>{})}});
+async function startSync(){
+try{
+if(!(window.claude&&claude.use))throw "nodb";
+const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+if(!db||!user)throw "nodb";
+const id=await user.id();if(!id)throw "nodb";
+const r=db.collection("data/users/"+id).doc("hubs");
+const snap=await r.get();
+if(!(snap.exists&&apply((snap.data()||{}).s)))await r.set({s:S,t:Date.now()});
+push=()=>r.set({s:S,t:Date.now()});
+pull=async()=>{const s2=await r.get();return s2.exists?(s2.data()||{}).s:null};
+$("phbox").style.display="none";
+setSt("Synced to your Claude account");
+}catch(e){
+if(e==="nodb"){let sp="";try{sp=localStorage.getItem(LS+"_p")||""}catch(x){}if(sp){$("phrase").value=sp;connect(sp)}}
+else setSt("Not connected. Progress is saved on this device only.")}}
+async function init(){
+try{
+const list=await (await fetch("hubs/hubs.json",{cache:"no-store"})).json();
+D=await Promise.all(list.map(f=>fetch("hubs/"+f,{cache:"no-store"}).then(r=>r.json())));
+}catch(e){$("app").textContent="Could not load the hubs. Check that hubs/hubs.json exists, and open this page from the website, not as a local file.";return}
+IDS=D.map(x=>x.id);S=blank();
+try{
+const r=JSON.parse(localStorage.getItem(LS)||"null");
+if(r&&typeof r==="object")S=Object.assign(S,r);
+else[["trading","tsh"],["hacking","ehh"],["quant","qrh"]].forEach(([i,k])=>{try{const o=JSON.parse(localStorage.getItem(k)||"null");if(o&&typeof o==="object"&&IDS.includes(i))S[i]=o}catch(e){}});
+}catch(e){}
+cur=IDS.includes(location.hash.slice(1))?location.hash.slice(1):IDS[0];
+render();startSync();
+}
+init();
+</script>
+</body>
+</html>
