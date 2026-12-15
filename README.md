@@ -1,6 +1,6 @@
 # My Study Hubs
 
-A mobile-friendly personal learning planner with five self-paced study tracks: **Trading, Ethical Hacking, Quant Research, Python, and C++**.
+A mobile-friendly personal learning planner with six self-paced study tracks: **Trading, Ethical Hacking, Quant Research, Python, C++, and Rhino**.
 
 Each track is organized into phases with learning goals, curated resources, progress checkboxes, and completion criteria. The app keeps track of completed items and provides optional progress sync across devices.
 
@@ -13,13 +13,15 @@ Each track is organized into phases with learning goals, curated resources, prog
 | Quant Research | 26 weeks | Linear algebra, probability, Python simulation, statistics/ML, finance, and projects |
 | Python | 24 weeks | Core Python, data structures, OOP, testing, performance, libraries, algorithms, and projects |
 | C++ | 26 weeks | Language fundamentals, memory, OOP, STL, modern C++, tooling, concurrency, and algorithms |
+| Rhino | 12 weeks | Rhino 3D modelling, architectural drawings, Grasshopper basics, data trees, and a studio project |
 
 Durations are guides, not deadlines. Work at a pace that allows you to understand and practise each topic.
 
 ## Features
 
-- **Five learning hubs:** switch between the study tracks using the tabs.
+- **Six learning hubs:** switch between the study tracks using the tabs.
 - **Phased learning plans:** each phase includes goals, topics, and links to learning resources.
+- **Rhino reference pages:** quick-start guidance, command reference, drawing workflow, Grasshopper guide, exercises, and troubleshooting.
 - **Progress tracking:** tick off completed resources and see your completion percentage.
 - **Local persistence:** progress is saved in the browser on the current device.
 - **Cross-device sync:** optionally sync progress using a private sync phrase and the Netlify Function.
@@ -74,7 +76,8 @@ Choose a strong, unique phrase and do not reuse a password. The sync mechanism i
 │   ├── hacking.json            # Ethical hacking learning plan
 │   ├── quant.json              # Quant research learning plan
 │   ├── python.json             # Python learning plan
-│   └── cpp.json                # C++ learning plan
+│   ├── cpp.json                # C++ learning plan
+│   └── rhino.json              # Rhino and Grasshopper learning plan
 ├── netlify/
 │   └── functions/
 │       └── progress.mjs        # Optional cross-device progress sync
@@ -93,6 +96,7 @@ A plan contains:
 - `c`: accent colours for light and dark themes.
 - `rules` and `note`: optional guidance.
 - `W`: ordered phases. Each phase can contain a title (`t`), goal (`g`), topic list (`learn`), resource list (`i`), and completion criterion (`done`).
+- `P`: optional reference pages shown as in-app pills, each containing a page title and HTML content.
 
 Each resource in `i` is an array in this format:
 
