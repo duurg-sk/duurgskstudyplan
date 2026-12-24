@@ -26,7 +26,9 @@ Durations are guides, not deadlines. Work at a pace that allows you to understan
 - **Local persistence:** progress is saved in the browser on the current device.
 - **Cross-device sync:** optionally sync progress using a private sync phrase and the Netlify Function.
 - **Manual backup and restore:** export progress as a code and load it on another device.
-- **Responsive interface:** designed for mobile and desktop, with light and dark themes.
+- **Responsive interface:** a redesigned workspace layout for phones, tablets, and desktops, with a persistent light/dark theme toggle that follows your device preference by default.
+- **Accessible controls:** keyboard-visible focus states, descriptive progress indicators, and reduced-motion support.
+- **Safer progress tools:** backup restore asks before replacing current progress; imported progress is checked before it is applied.
 
 ## Run locally
 
@@ -113,3 +115,8 @@ Use `"#"` as the URL for a checklist item that does not link to an external reso
 ## Important note
 
 The Trading hub is educational material, not investment advice. The Ethical Hacking hub is intended for legal, authorized practice only. Use the provided training labs or systems you own or have explicit permission to test.
+
+
+## Interface design
+
+The interface uses a restrained neutral surface system, track-specific accent colours, consistent spacing, responsive phase cards, and clearer progress hierarchy. Some visual principles are adapted from [Unslop by Damir Sokolovsky](https://github.com/heydamir/unslop) (CC BY 4.0); the source credit is retained in `index.html`.
