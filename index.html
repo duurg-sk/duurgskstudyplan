@@ -56,7 +56,7 @@ h1{margin:0;font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;font-weight:580;l
 .refcontent .card{margin:0 0 12px;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
 .refcontent .card:last-child{margin-bottom:0}
 .refcontent h2{margin:0 0 8px;font-size:1rem;font-weight:600}
-.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.plan-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:4px 0 14px}.plan-heading h2,.reference-heading h2{margin:0;font-size:1.08rem;font-weight:600;letter-spacing:-.015em}.plan-heading p,.reference-heading p{margin:3px 0 0;color:var(--muted);font-size:.82rem}.plan-count{flex:none;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}.reference-heading{margin:0 0 10px}.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .phase-card{min-width:0;padding:19px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 .phase-card h2{margin:0;font-size:1.03rem;line-height:1.35;font-weight:600;letter-spacing:-.012em}
 .wk{margin:0 0 7px;color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.01em}
@@ -111,6 +111,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
 </section>
 <div id="pages"></div>
+<div class="plan-heading"><div><h2>Learning plan</h2><p>Work through the phases at a steady pace.</p></div><span class="plan-count" id="phase-count"></span></div>
 <section id="app" class="phase-grid" aria-label="Study phases"></section>
 <p class="note" id="note"></p>
 <section class="tools-grid" aria-label="Progress tools">
@@ -158,9 +159,10 @@ function render(){
  const pages=d.P||[];
  if(pages.length){
    pageCur=Math.min(pageCur,pages.length-1);
-   $("pages").innerHTML='<nav class="refnav" aria-label="Reference pages">'+pages.map((p,i)=>'<button type="button" class="refbtn'+(i===pageCur?' on':'')+'" data-page="'+i+'" aria-pressed="'+(i===pageCur)+'">'+escapeHtml(p[0])+'</button>').join("")+'</nav><section class="refcontent">'+pages[pageCur][1]+'</section>';
+   $("pages").innerHTML='<div class="reference-heading"><h2>Reference library</h2><p>Quick guides and command notes for this track.</p></div><nav class="refnav" aria-label="Reference pages">'+pages.map((p,i)=>'<button type="button" class="refbtn'+(i===pageCur?' on':'')+'" data-page="'+i+'" aria-pressed="'+(i===pageCur)+'">'+escapeHtml(p[0])+'</button>').join("")+'</nav><section class="refcontent">'+pages[pageCur][1]+'</section>';
  }else $("pages").innerHTML="";
  const c=counts(d),pct=c[1]?Math.round(c[0]/c[1]*100):0;
+ $("phase-count").textContent=d.W.length+" phases";
  $("bar").style.width=pct+"%";$("progress-bar").setAttribute("aria-valuenow",String(pct));
  $("progress-number").textContent=pct+"%";$("pct").textContent=c[0]+" of "+c[1]+" learning items completed";
  let out="";
