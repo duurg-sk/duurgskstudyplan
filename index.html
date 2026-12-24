@@ -7,177 +7,221 @@
 <meta name="description" content="A mobile-friendly personal study planner with six learning tracks: Trading, Ethical Hacking, Quant Research, Python, C++, and Rhino with Grasshopper.">
 <!-- Design principles adapted from Unslop by Damir Sokolovsky, CC BY 4.0: https://github.com/heydamir/unslop -->
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#161a22;--muted:#5b6475;--line:#e1e4ea;--accent:#0a7d5a;--on:#fff;--warn:#fff4d6;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181d27;--text:#eceff4;--muted:#9aa3b5;--line:#2a3140;--warn:#2d2a1b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1218;--card:#181d27;--text:#eceff4;--muted:#9aa3b5;--line:#2a3140;--warn:#2d2a1b;color-scheme:dark}
+:root{--bg:#f4f5f7;--surface:#fff;--surface-soft:#f8f9fb;--text:#171b24;--muted:#657080;--line:#e3e6eb;--accent:#0a7d5a;--accent-ink:#fff;--accent-soft:color-mix(in srgb,var(--accent) 9%,var(--surface));--shadow:0 8px 28px rgba(22,30,45,.045);color-scheme:light}
+:root[data-theme="dark"]{--bg:#101319;--surface:#191e27;--surface-soft:#202631;--text:#edf0f5;--muted:#a0a9b8;--line:#303846;--accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));--shadow:0 8px 28px rgba(0,0,0,.12);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101319;--surface:#191e27;--surface-soft:#202631;--text:#edf0f5;--muted:#a0a9b8;--line:#303846;--accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface));--shadow:0 8px 28px rgba(0,0,0,.12);color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-main{width:min(1120px,100%);margin:0 auto;padding:24px}
-h1{font-size:1.8rem;line-height:1.15;font-weight:500;margin:4px 0 12px}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:20px 0 24px}
-.tab{min-width:0;min-height:56px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 .9rem/1.25 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;text-align:left;cursor:pointer}
-.tab small{display:block;margin-top:6px;font-weight:400;font-size:.78rem;opacity:.8;font-variant-numeric:tabular-nums}
-.tab.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.sub{color:var(--muted);margin:0 0 16px;max-width:72ch}
-.rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.9rem;margin-bottom:16px}
-.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:12px 0 6px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .18s cubic-bezier(.22,1,.36,1)}
-.pct{font-size:.85rem;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:0;min-width:0}
-.card h2{font-size:1.1rem;line-height:1.3;font-weight:500;margin:0}
-.wk{color:var(--accent);font-size:.8rem;font-weight:500;margin-bottom:8px}
-.goal{color:var(--muted);font-size:.9rem;margin:6px 0 12px}
-.learn{font-size:.9rem;margin:0 0 12px;padding-left:20px}
-.learn li{margin:4px 0}
-.row{display:flex;gap:10px;align-items:center;min-height:48px;padding:10px 0;border-top:1px solid var(--line)}
-.row input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
-.row .t{flex:1;color:var(--text);text-decoration:none;font-weight:500}
-.row small{display:block;color:var(--muted);font-weight:400}
-.go{flex:none;color:var(--accent);padding:7px 12px;border-radius:8px;font-size:.85rem;font-weight:500;text-decoration:none;border:1px solid var(--line);transition:background-color .16s,border-color .16s}
-.row.done .t{opacity:.5;text-decoration:line-through}
-.done-when{margin-top:12px;padding:12px;border-radius:8px;border:1px solid var(--line);font-size:.88rem}
-.note{font-size:.85rem;color:var(--muted);margin:24px 0}
-.refnav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:16px 0 8px}
-.refbtn{flex:none;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);padding:8px 12px;font:500 .84rem/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
-.refbtn.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.refcontent{margin-bottom:16px}
-.refcontent .card{margin:0 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px}
+html{min-height:100%;scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}
+button{color:inherit}
+.shell{width:min(1160px,100%);margin:0 auto;padding:32px 28px calc(48px + env(safe-area-inset-bottom,0px))}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:4px 0 28px}
+.brand{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.brand-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--text);color:var(--bg);font-size:15px;font-weight:650;letter-spacing:-.06em}
+.eyebrow{margin:0 0 5px;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;font-weight:580;letter-spacing:-.035em}
+.tagline{margin:7px 0 0;color:var(--muted);font-size:.9rem}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:.84rem;font-weight:550;cursor:pointer}
+.theme-toggle:hover{background:var(--surface-soft)}
+.hub-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:18px}
+.tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;min-height:76px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
+.tab:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.tab.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.tab-name{font-size:.91rem;font-weight:570;line-height:1.2}
+.tab small{color:var(--muted);font-size:.77rem;font-variant-numeric:tabular-nums}
+.tab.on small{color:var(--text)}
+.overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:18px;align-items:stretch;margin:0 0 22px}
+.overview-main,.progress-card{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.overview-main{display:flex;flex-direction:column;justify-content:center}
+.track-label{margin:0 0 7px;color:var(--accent);font-size:.76rem;font-weight:650;letter-spacing:.055em;text-transform:uppercase}
+.sub{margin:0;color:var(--muted);font-size:.96rem;max-width:68ch}
+.rules{margin-top:14px;padding:11px 13px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--accent-soft);font-size:.88rem}
+.progress-card{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.progress-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.progress-heading strong{font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.progress-heading span{color:var(--muted);font-size:.8rem}
+.bar{height:7px;overflow:hidden;border-radius:20px;background:var(--line)}
+.bar i{display:block;width:0;height:100%;border-radius:20px;background:var(--accent);transition:width .2s ease}
+.pct{margin:0;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.status{display:flex;align-items:center;gap:7px;margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.status-dot{width:7px;height:7px;flex:none;border-radius:50%;background:currentColor}
+#pages{margin-bottom:18px}
+.refnav{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:thin}
+.refbtn{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:550;cursor:pointer}
+.refbtn:hover{border-color:var(--accent);color:var(--text)}
+.refbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+.refcontent{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.refcontent .card{margin:0 0 12px;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
 .refcontent .card:last-child{margin-bottom:0}
-.refcontent h2{font-size:1rem;font-weight:500;margin:0 0 8px}
-.sync{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
-.sync p{margin:4px 0 10px;font-size:.88rem;color:var(--muted)}
-.sync button{background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:9px 14px;font-weight:500;font-size:.88rem;margin:0 8px 8px 0;min-height:40px;cursor:pointer}
-.sync input,.sync textarea{width:100%;padding:12px;margin-bottom:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:400 1rem/1.4 -apple-system,system-ui,sans-serif}
-.sync textarea{font:12px/1.3 ui-monospace,Menlo,monospace;margin:10px 0 0;padding:8px}
-.msg{font-size:.85rem;margin-top:8px;color:var(--muted)}
-#app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.go:hover,.refbtn:hover{background:var(--bg);border-color:var(--accent)}
-.tab:hover{border-color:var(--accent)}
-@media(max-width:900px){main{padding:20px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#app{grid-template-columns:1fr}}
-@media(max-width:600px){main{padding:16px}.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 20px;padding-bottom:4px;scrollbar-width:thin}.tab{flex:0 0 116px;min-height:56px}.card{padding:16px}.sync{padding:16px}}
+.refcontent h2{margin:0 0 8px;font-size:1rem;font-weight:600}
+.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.phase-card{min-width:0;padding:19px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.phase-card h2{margin:0;font-size:1.03rem;line-height:1.35;font-weight:600;letter-spacing:-.012em}
+.wk{margin:0 0 7px;color:var(--accent);font-size:.75rem;font-weight:650;letter-spacing:.035em}
+.goal{margin:6px 0 13px;color:var(--muted);font-size:.87rem}
+.learn{margin:0 0 13px;padding-left:19px;color:var(--text);font-size:.87rem}
+.learn li{margin:4px 0;padding-left:2px}
+.row{display:flex;align-items:center;gap:11px;min-height:49px;padding:9px 0;border-top:1px solid var(--line)}
+.row input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
+.row .t{flex:1;min-width:0;color:var(--text);font-size:.86rem;font-weight:550;text-decoration:none;overflow-wrap:anywhere}
+.row small{display:block;margin-top:2px;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.4}
+.row.done .t{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.go{flex:none;padding:6px 10px;border:1px solid var(--line);border-radius:7px;color:var(--accent);font-size:.78rem;font-weight:600;text-decoration:none}
+.go:hover{border-color:var(--accent);background:var(--accent-soft)}
+.done-when{margin-top:12px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-soft);font-size:.82rem;color:var(--muted)}
+.done-when b{color:var(--text)}
+.note{margin:20px 0 0;color:var(--muted);font-size:.82rem}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.sync{min-width:0;padding:18px 19px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.sync-title{display:flex;align-items:center;gap:9px;margin:0 0 6px;font-size:.95rem;font-weight:600}
+.sync p{margin:0 0 13px;color:var(--muted);font-size:.82rem}
+.sync button{min-height:39px;margin:0 7px 7px 0;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface-soft);color:var(--text);font-size:.82rem;font-weight:550;cursor:pointer}
+.sync button.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.sync button:hover{border-color:var(--accent)}
+.sync input,.sync textarea{display:block;width:100%;min-width:0;margin:0 0 10px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.9rem}
+.sync textarea{min-height:76px;resize:vertical;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+.msg{min-height:1.3em;margin-top:5px;color:var(--muted);font-size:.78rem}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#note:empty{display:none}
+@media(max-width:980px){.shell{padding:25px 20px 40px}.hub-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.overview{grid-template-columns:minmax(0,1.25fr) minmax(210px,.8fr)}}
+@media(max-width:720px){.phase-grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr}.progress-card{gap:7px}.tools-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:18px 14px calc(32px + env(safe-area-inset-bottom,0px))}.site-header{align-items:flex-start;gap:12px;margin:2px 0 20px}.brand{gap:10px}.brand-mark{width:36px;height:36px;border-radius:10px}.tagline{max-width:30ch;font-size:.82rem}.theme-toggle{min-height:36px;padding:7px 9px;font-size:.76rem}.hub-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}.tab{min-height:62px;padding:10px;border-radius:9px}.tab-name{font-size:.83rem}.tab small{font-size:.73rem}.overview-main,.progress-card{padding:15px 16px;border-radius:11px}.phase-card{padding:16px;border-radius:12px}.phase-grid{gap:11px}.tools-grid{gap:11px;margin-top:18px}.sync{padding:15px}.refcontent{padding:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>My Study Hubs</h1>
-<div class="tabs" id="tabs"></div>
-<p class="sub" id="sub"></p>
-<div id="rules"></div>
-<div class="bar"><i id="bar"></i></div>
-<div class="pct" id="pct"></div>
-<div class="pct" id="st">Not connected. Progress is saved on this device only.</div>
+<main class="shell">
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">SH</div>
+    <div><p class="eyebrow">Personal learning workspace</p><h1>My Study Hubs</h1><p class="tagline">Six learning tracks. One place to keep your progress.</p></div>
+  </div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+</header>
+<nav class="hub-nav" id="tabs" aria-label="Study hubs"></nav>
+<section class="overview" aria-label="Current study track">
+  <div class="overview-main"><p class="track-label" id="track-label">Current track</p><p class="sub" id="sub"></p><div id="rules"></div></div>
+  <div class="progress-card">
+    <div class="progress-heading"><strong id="progress-number">0%</strong><span>Track progress</span></div>
+    <div class="bar" role="progressbar" id="progress-bar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+    <p class="pct" id="pct"></p>
+    <p class="status" id="st" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Saved on this device</span></p>
+  </div>
+</section>
 <div id="pages"></div>
-<div id="app"></div>
+<section id="app" class="phase-grid" aria-label="Study phases"></section>
 <p class="note" id="note"></p>
-<div class="sync" id="phbox"><b>Sync across devices</b>
-<p>Use the same private sync phrase on every device, at least 8 characters. Pick something nobody could guess. One phrase syncs every tab.</p>
-<input id="phrase" type="password" placeholder="Your sync phrase" autocomplete="off"><button id="conn" type="button">Connect</button>
-<div class="msg" id="msg2"></div></div>
-<div class="sync"><b>Backup code</b>
-<p>Manual option if sync is not working: tap Get my code, paste it on the other device and tap Load code.</p>
-<button id="exp" type="button">Get my code</button><button id="imp" type="button">Load code</button>
-<textarea id="code" rows="3" aria-label="Progress code" placeholder="Your code appears here, or paste a code to load it"></textarea>
-<div class="msg" id="msg"></div></div>
+<section class="tools-grid" aria-label="Progress tools">
+  <div class="sync" id="phbox"><h2 class="sync-title">Sync across devices</h2>
+    <p>Use the same private sync phrase on each device. Choose a unique phrase of at least 8 characters; do not reuse an account password.</p>
+    <input id="phrase" type="password" placeholder="Your sync phrase" autocomplete="off" aria-label="Sync phrase">
+    <button class="primary" id="conn" type="button">Connect sync</button>
+    <div class="msg" id="msg2" aria-live="polite"></div>
+  </div>
+  <div class="sync"><h2 class="sync-title">Backup and restore</h2>
+    <p>Move your progress manually if you change devices or sync is unavailable.</p>
+    <button id="exp" type="button">Copy backup code</button><button id="imp" type="button">Load backup code</button>
+    <textarea id="code" rows="3" aria-label="Progress backup code" placeholder="Your backup code appears here, or paste a code to restore"></textarea>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </div>
+</section>
 </main>
 <script>
-const LS="hubs-v1";
+const LS="hubs-v1",THEME_KEY="hubs-theme";
 let D=[],IDS=[],S={},cur="",pageCur=0,push=null,pull=null;
 const $=id=>document.getElementById(id);
 const blank=()=>{const o={};IDS.forEach(i=>{o[i]={}});return o};
-function setSt(t){$("st").textContent=t;$("msg2").textContent=t}
-function store(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function save(){store();if(push){push().then(()=>setSt("Synced")).catch(()=>setSt("Sync failed. Will retry on your next tick."))}}
-function apply(r){
-if(r&&typeof r==="object"&&Object.keys(r).some(k=>r[k]&&typeof r[k]==="object")){S=Object.assign(blank(),r);store();render();return true}
-return false}
-function counts(d){let t=0,n=0;d.W.forEach((w,a)=>w.i.forEach((x,b)=>{t++;if(S[d.id]&&S[d.id][a+"-"+b])n++}));return[n,t]}
+const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inlineText=v=>escapeHtml(v).replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");
+function setSt(t){$("status-text").textContent=t;$("msg2").textContent=t}
+function store(){try{localStorage.setItem(LS,JSON.stringify(S));return true}catch(e){setSt("Browser storage is unavailable; use a backup code.");return false}}
+function save(){store();if(push){push().then(()=>setSt("Progress synced")).catch(()=>setSt("Sync paused. Your changes are saved on this device."))}}
+function validProgress(r){return !!r&&typeof r==="object"&&!Array.isArray(r)&&IDS.some(k=>r[k]&&typeof r[k]==="object"&&!Array.isArray(r[k]))}
+function apply(r){if(!validProgress(r))return false;const next=blank();IDS.forEach(id=>{const values=r[id];if(values&&typeof values==="object"&&!Array.isArray(values)){Object.keys(values).forEach(k=>{if(typeof values[k]==="boolean")next[id][k]=values[k]})}});S=next;store();render();return true}
+function counts(d){let t=0,n=0;(d.W||[]).forEach((w,a)=>(w.i||[]).forEach((x,b)=>{t++;if(S[d.id]&&S[d.id][a+"-"+b]===true)n++}));return[n,t]}
+function themeIsDark(){const chosen=document.documentElement.dataset.theme;return chosen==="dark"||(chosen!=="light"&&window.matchMedia("(prefers-color-scheme:dark)").matches)}
+function updateThemeButton(){const dark=themeIsDark(),b=$("theme-toggle");b.textContent=dark?"Light mode":"Dark mode";b.setAttribute("aria-pressed",String(dark))}
+function setTheme(value){if(value==="system")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=value;try{localStorage.setItem(THEME_KEY,value)}catch(e){}updateThemeButton();if(D.length)render()}
+function safeHref(value){if(value==="#")return "#";try{const u=new URL(value,location.href);return u.protocol==="https:"||u.protocol==="http:"?u.href:""}catch(e){return ""}}
 function render(){
-const d=D.find(x=>x.id===cur);if(!d)return;
-const dk=matchMedia("(prefers-color-scheme:dark)").matches;
-const rs=document.documentElement.style;
-const c0=d.c||["#0a7d5a","#3ddc9b"];
-rs.setProperty("--accent",dk?c0[1]:c0[0]);
-rs.setProperty("--on",dk?"#0f1218":"#fff");
-$("tabs").innerHTML=D.map(x=>{const c=counts(x);return `<button class="tab${x.id===cur?" on":""}" data-id="${x.id}">${x.name}<small>${c[1]?Math.round(c[0]/c[1]*100):0}%</small></button>`}).join("");
-$("sub").textContent=d.sub||"";
-$("rules").innerHTML=d.rules?`<div class="rules">${d.rules}</div>`:"";
-$("note").textContent=d.note||"";
-const pages=d.P||[];
-if(pages.length){
-  pageCur=Math.min(pageCur,pages.length-1);
-  $("pages").innerHTML='<div class="refnav" aria-label="Rhino reference pages">'+pages.map((p,i)=>'<button type="button" class="refbtn'+(i===pageCur?' on':'')+'" data-page="'+i+'">'+p[0]+'</button>').join('')+'</div><section class="card refcontent">'+pages[pageCur][1]+'</section>';
-}else{$("pages").innerHTML="";}
-const c=counts(d),p=c[1]?Math.round(c[0]/c[1]*100):0;
-$("bar").style.width=p+"%";
-$("pct").textContent=p+"% complete ("+c[0]+" of "+c[1]+")";
-let h="";
-d.W.forEach((w,a)=>{
-h+=`<section class="card"><div class="wk">Phase ${a+1}</div><h2>${w.t}</h2><p class="goal">${w.g||""}</p>`;
-if(w.learn)h+=`<ul class="learn">${w.learn.map(x=>"<li>"+x+"</li>").join("")}</ul>`;
-w.i.forEach((x,b)=>{
-const k=a+"-"+b,dn=!!(S[d.id]&&S[d.id][k]),l=x[2]&&x[2]!=="#";
-h+=`<div class="row${dn?" done":""}"><input type="checkbox" data-k="${k}"${dn?" checked":""} aria-label="done">`+
-(l?`<a class="t" href="${x[2]}" target="_blank" rel="noopener">${x[0]}<small>${x[1]||""}</small></a><a class="go" href="${x[2]}" target="_blank" rel="noopener">Open</a>`:`<span class="t">${x[0]}<small>${x[1]||""}</small></span>`)+`</div>`});
-if(w.done)h+=`<div class="done-when"><b>Done when:</b> ${w.done}</div>`;
-h+="</section>"});
-$("app").innerHTML=h;
+ const d=D.find(x=>x.id===cur);if(!d)return;
+ const dark=themeIsDark(),colors=d.c||["#0a7d5a","#3ddc9b"];
+ document.documentElement.style.setProperty("--accent",dark?colors[1]:colors[0]);
+ document.documentElement.style.setProperty("--accent-ink",dark?"#101319":"#ffffff");
+ $("tabs").innerHTML=D.map(x=>{const c=counts(x);return '<button type="button" class="tab'+(x.id===cur?' on':'')+'" data-id="'+escapeHtml(x.id)+'" aria-current="'+(x.id===cur?'page':'false')+'"><span class="tab-name">'+escapeHtml(x.name)+'</span><small>'+ (c[1]?Math.round(c[0]/c[1]*100):0)+'% complete</small></button>'}).join("");
+ $("track-label").textContent=d.name+" · Current track";
+ $("sub").textContent=d.sub||"";
+ $("rules").innerHTML=d.rules?'<div class="rules">'+d.rules+'</div>':"";
+ $("note").textContent=d.note||"";
+ const pages=d.P||[];
+ if(pages.length){
+   pageCur=Math.min(pageCur,pages.length-1);
+   $("pages").innerHTML='<nav class="refnav" aria-label="Reference pages">'+pages.map((p,i)=>'<button type="button" class="refbtn'+(i===pageCur?' on':'')+'" data-page="'+i+'" aria-pressed="'+(i===pageCur)+'">'+escapeHtml(p[0])+'</button>').join("")+'</nav><section class="refcontent">'+pages[pageCur][1]+'</section>';
+ }else $("pages").innerHTML="";
+ const c=counts(d),pct=c[1]?Math.round(c[0]/c[1]*100):0;
+ $("bar").style.width=pct+"%";$("progress-bar").setAttribute("aria-valuenow",String(pct));
+ $("progress-number").textContent=pct+"%";$("pct").textContent=c[0]+" of "+c[1]+" learning items completed";
+ let out="";
+ d.W.forEach((w,a)=>{
+   out+='<article class="phase-card"><p class="wk">PHASE '+(a+1)+'</p><h2>'+escapeHtml(w.t)+'</h2><p class="goal">'+escapeHtml(w.g||"")+'</p>';
+   if(w.learn)out+='<ul class="learn">'+w.learn.map(x=>'<li>'+inlineText(x)+'</li>').join("")+'</ul>';
+   w.i.forEach((x,b)=>{
+     const key=a+"-"+b,done=!!(S[d.id]&&S[d.id][key]),href=safeHref(x[2]||"#");
+     out+='<div class="row'+(done?' done':'')+'"><input type="checkbox" data-k="'+key+'"'+(done?' checked':'')+' aria-label="Mark '+escapeHtml(x[0])+' complete">';
+     if(href&&href!=="#")out+='<a class="t" href="'+escapeHtml(href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x[0])+'<small>'+escapeHtml(x[1]||"")+'</small></a><a class="go" href="'+escapeHtml(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(x[0])+'">Open</a>';
+     else out+='<span class="t">'+escapeHtml(x[0])+'<small>'+escapeHtml(x[1]||"")+'</small></span>';
+     out+="</div>";
+   });
+   if(w.done)out+='<div class="done-when"><b>Completion check:</b> '+escapeHtml(w.done)+'</div>';
+   out+="</article>";
+ });
+ $("app").innerHTML=out;
 }
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.id;pageCur=0;location.hash=cur;render();window.scrollTo(0,0)}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cur=b.dataset.id;pageCur=0;history.replaceState(null,"","#"+cur);render();window.scrollTo({top:0,behavior:"smooth"})}});
 $("pages").addEventListener("click",e=>{const b=e.target.closest(".refbtn");if(b){pageCur=Number(b.dataset.page)||0;render();$("pages").scrollIntoView({block:"start",behavior:"smooth"})}});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(IDS.includes(h)&&h!==cur){cur=h;render()}});
-matchMedia("(prefers-color-scheme:dark)").addEventListener&&matchMedia("(prefers-color-scheme:dark)").addEventListener("change",render);
-$("app").addEventListener("change",e=>{if(e.target.dataset.k){S[cur]=S[cur]||{};S[cur][e.target.dataset.k]=e.target.checked;save();render()}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(IDS.includes(h)&&h!==cur){cur=h;pageCur=0;render()}});
+$("app").addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"][data-k]')){S[cur]=S[cur]||{};S[cur][e.target.dataset.k]=e.target.checked;save();render()}});
+$("theme-toggle").addEventListener("click",()=>setTheme(themeIsDark()?"light":"dark"));
+const media=window.matchMedia("(prefers-color-scheme:dark)");
+if(media.addEventListener)media.addEventListener("change",()=>{if(!document.documentElement.dataset.theme){updateThemeButton();if(D.length)render()}});
 const msg=t=>{$("msg").textContent=t};
-$("exp").onclick=()=>{const c=btoa(JSON.stringify(S)),box=$("code");box.value=c;box.select();
-try{navigator.clipboard.writeText(c).then(()=>msg("Code copied. Paste it on your other device."),()=>msg("Copy the code from the box and paste it on your other device."))}catch(e){msg("Copy the code from the box and paste it on your other device.")}};
-$("imp").onclick=()=>{try{const o=JSON.parse(atob($("code").value.trim()));if(!apply(o))throw 0;save();msg("Progress loaded.")}catch(e){msg("That code did not work. Check you copied all of it.")}};
-async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t+"|hubs"));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function connect(p){
-try{
-const u="/.netlify/functions/progress?k="+await hash(p);
-const get=async()=>{const g=await fetch(u);if(!g.ok)throw 0;return g.json()};
-const put=async()=>{const x=await fetch(u,{method:"PUT",body:JSON.stringify(S)});if(!x.ok)throw 0};
-const r=await get();
-if(!apply(r))await put();
-pull=get;push=put;
-try{localStorage.setItem(LS+"_p",p)}catch(e){}
-setSt("Synced");
-}catch(e){push=null;pull=null;setSt("Sync failed. Check the phrase, or use the backup code below.")}}
-$("conn").onclick=()=>{const p=$("phrase").value.trim();if(p.length<8){setSt("Use a phrase of at least 8 characters");return}connect(p)};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pull){pull().then(apply).catch(()=>{})}});
-async function startSync(){
-try{
-if(!(window.claude&&claude.use))throw "nodb";
-const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
-if(!db||!user)throw "nodb";
-const id=await user.id();if(!id)throw "nodb";
-const r=db.collection("data/users/"+id).doc("hubs");
-const snap=await r.get();
-if(!(snap.exists&&apply((snap.data()||{}).s)))await r.set({s:S,t:Date.now()});
-push=()=>r.set({s:S,t:Date.now()});
-pull=async()=>{const s2=await r.get();return s2.exists?(s2.data()||{}).s:null};
-$("phbox").style.display="none";
-setSt("Synced to your Claude account");
-}catch(e){
-if(e==="nodb"){let sp="";try{sp=localStorage.getItem(LS+"_p")||""}catch(x){}if(sp){$("phrase").value=sp;connect(sp)}}
-else setSt("Not connected. Progress is saved on this device only.")}}
+function encodeBackup(value){const bytes=new TextEncoder().encode(JSON.stringify(value));let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary)}
+function decodeBackup(value){const binary=atob(value.trim()),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
+$("exp").onclick=async()=>{try{const code=encodeBackup(S),box=$("code");box.value=code;box.select();if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(code);msg("Backup copied. Keep it somewhere safe.")}else msg("Backup is ready in the box. Copy it manually.")}catch(e){msg("Could not create a backup in this browser.")}};
+$("imp").onclick=()=>{try{const value=decodeBackup($("code").value);if(!validProgress(value))throw Error("invalid");if(!confirm("Loading this backup will replace the progress currently saved on this device. Continue?"))return;apply(value);save();msg("Backup restored.")}catch(e){msg("That backup code is invalid or incomplete.")}};
+async function hashPhrase(value){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value+"|hubs"));return Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function connect(phrase){
+ const button=$("conn");button.disabled=true;button.textContent="Connecting…";
+ try{
+   const url="/.netlify/functions/progress?k="+await hashPhrase(phrase);
+   const get=async()=>{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("read");return response.json()};
+   const put=async()=>{const response=await fetch(url,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(S)});if(!response.ok)throw Error("write")};
+   const remote=await get();
+   if(remote&&validProgress(remote))apply(remote);else await put();
+   pull=get;push=put;
+   try{localStorage.setItem(LS+"_p",phrase)}catch(e){}
+   setSt("Progress synced across devices");
+ }catch(e){push=null;pull=null;setSt("Could not connect. Check the phrase and Netlify sync deployment.");}
+ finally{button.disabled=false;button.textContent="Connect sync"}
+}
+$("conn").onclick=()=>{const phrase=$("phrase").value.trim();if(phrase.length<8){setSt("Use a unique phrase with at least 8 characters.");return}connect(phrase)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pull){pull().then(remote=>{if(remote&&validProgress(remote))apply(remote)}).catch(()=>setSt("Sync unavailable. Local progress is safe on this device."))}});
 async function init(){
-try{
-const list=await (await fetch("hubs/hubs.json",{cache:"no-store"})).json();
-D=await Promise.all(list.map(f=>fetch("hubs/"+f,{cache:"no-store"}).then(r=>r.json())));
-}catch(e){$("app").textContent="Could not load the hubs. Check that hubs/hubs.json exists, and open this page from the website, not as a local file.";return}
-IDS=D.map(x=>x.id);S=blank();
-try{
-const r=JSON.parse(localStorage.getItem(LS)||"null");
-if(r&&typeof r==="object")S=Object.assign(S,r);
-else[["trading","tsh"],["hacking","ehh"],["quant","qrh"]].forEach(([i,k])=>{try{const o=JSON.parse(localStorage.getItem(k)||"null");if(o&&typeof o==="object"&&IDS.includes(i))S[i]=o}catch(e){}});
-}catch(e){}
-cur=IDS.includes(location.hash.slice(1))?location.hash.slice(1):IDS[0];
-render();startSync();
+ try{
+   const response=await fetch("hubs/hubs.json",{cache:"no-store"});if(!response.ok)throw Error("list");
+   const list=await response.json();if(!Array.isArray(list)||!list.length)throw Error("empty");
+   D=await Promise.all(list.map(async file=>{const r=await fetch("hubs/"+encodeURIComponent(file),{cache:"no-store"});if(!r.ok)throw Error(file);return r.json()}));
+   if(D.some(d=>!d.id||!Array.isArray(d.W)))throw Error("schema");
+ }catch(e){$("app").innerHTML='<article class="phase-card"><h2>Study plans could not be loaded</h2><p class="goal">Check your connection and reload the page. If the problem continues, the hub data files may be missing from the deployment.</p><button class="theme-toggle" type="button" onclick="location.reload()">Reload website</button></article>';return}
+ IDS=D.map(x=>x.id);S=blank();
+ try{const local=JSON.parse(localStorage.getItem(LS)||"null");if(validProgress(local))apply(local);else [["trading","tsh"],["hacking","ehh"],["quant","qrh"]].forEach(([id,key])=>{try{const old=JSON.parse(localStorage.getItem(key)||"null");if(old&&typeof old==="object"&&!Array.isArray(old)&&IDS.includes(id))S[id]=old}catch(e){}})}catch(e){}
+ try{const savedTheme=localStorage.getItem(THEME_KEY);if(savedTheme==="dark"||savedTheme==="light")setTheme(savedTheme);else updateThemeButton()}catch(e){updateThemeButton()}
+ cur=IDS.includes(location.hash.slice(1))?location.hash.slice(1):IDS[0];
+ render();setSt("Saved on this device");
+ let savedPhrase="";try{savedPhrase=localStorage.getItem(LS+"_p")||""}catch(e){}
+ if(savedPhrase){$("phrase").value=savedPhrase;connect(savedPhrase)}
 }
 init();
 </script>
