@@ -20,7 +20,7 @@ button{color:inherit}
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:4px 0 28px}
 .brand{display:flex;align-items:flex-start;gap:14px;min-width:0}
 .brand-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--text);color:var(--bg);font-size:15px;font-weight:650;letter-spacing:-.06em}
-.eyebrow{margin:0 0 5px;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow{margin:0 0 5px;color:var(--muted);font-size:.78rem;font-weight:550;letter-spacing:.01em}
 h1{margin:0;font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;font-weight:580;letter-spacing:-.035em}
 .tagline{margin:7px 0 0;color:var(--muted);font-size:.9rem}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:.84rem;font-weight:550;cursor:pointer}
@@ -35,7 +35,7 @@ h1{margin:0;font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;font-weight:580;l
 .overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:18px;align-items:stretch;margin:0 0 22px}
 .overview-main,.progress-card{min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .overview-main{display:flex;flex-direction:column;justify-content:center}
-.track-label{margin:0 0 7px;color:var(--accent);font-size:.76rem;font-weight:650;letter-spacing:.055em;text-transform:uppercase}
+.track-label{margin:0 0 7px;color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.01em}
 .sub{margin:0;color:var(--muted);font-size:.96rem;max-width:68ch}
 .rules{margin-top:14px;padding:11px 13px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--accent-soft);font-size:.88rem}
 .progress-card{display:flex;flex-direction:column;justify-content:center;gap:9px}
@@ -59,7 +59,7 @@ h1{margin:0;font-size:clamp(1.55rem,3vw,2rem);line-height:1.15;font-weight:580;l
 .phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .phase-card{min-width:0;padding:19px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 .phase-card h2{margin:0;font-size:1.03rem;line-height:1.35;font-weight:600;letter-spacing:-.012em}
-.wk{margin:0 0 7px;color:var(--accent);font-size:.75rem;font-weight:650;letter-spacing:.035em}
+.wk{margin:0 0 7px;color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.01em}
 .goal{margin:6px 0 13px;color:var(--muted);font-size:.87rem}
 .learn{margin:0 0 13px;padding-left:19px;color:var(--text);font-size:.87rem}
 .learn li{margin:4px 0;padding-left:2px}
@@ -153,7 +153,7 @@ function render(){
  $("tabs").innerHTML=D.map(x=>{const c=counts(x);return '<button type="button" class="tab'+(x.id===cur?' on':'')+'" data-id="'+escapeHtml(x.id)+'" aria-current="'+(x.id===cur?'page':'false')+'"><span class="tab-name">'+escapeHtml(x.name)+'</span><small>'+ (c[1]?Math.round(c[0]/c[1]*100):0)+'% complete</small></button>'}).join("");
  $("track-label").textContent=d.name+" · Current track";
  $("sub").textContent=d.sub||"";
- $("rules").innerHTML=d.rules?'<div class="rules">'+d.rules+'</div>':"";
+ $("rules").innerHTML=d.rules?'<div class="rules">'+inlineText(d.rules)+'</div>':"";
  $("note").textContent=d.note||"";
  const pages=d.P||[];
  if(pages.length){
@@ -165,7 +165,7 @@ function render(){
  $("progress-number").textContent=pct+"%";$("pct").textContent=c[0]+" of "+c[1]+" learning items completed";
  let out="";
  d.W.forEach((w,a)=>{
-   out+='<article class="phase-card"><p class="wk">PHASE '+(a+1)+'</p><h2>'+escapeHtml(w.t)+'</h2><p class="goal">'+escapeHtml(w.g||"")+'</p>';
+   out+='<article class="phase-card"><p class="wk">Phase '+(a+1)+'</p><h2>'+escapeHtml(w.t)+'</h2><p class="goal">'+escapeHtml(w.g||"")+'</p>';
    if(w.learn)out+='<ul class="learn">'+w.learn.map(x=>'<li>'+inlineText(x)+'</li>').join("")+'</ul>';
    w.i.forEach((x,b)=>{
      const key=a+"-"+b,done=!!(S[d.id]&&S[d.id][key]),href=safeHref(x[2]||"#");
